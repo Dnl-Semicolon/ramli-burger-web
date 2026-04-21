@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "id": "burger-daging-special",
+      "name": "Burger Daging Special",
+      "price": 8.50,
+      "emoji": "🍔",
+      "desc": "Patty daging tebal, telur, keju, sos cili + mayo. Classic la!",
+      "tag": "BEST"
+    },
+    {
+      "id": "burger-ayam-cheese",
+      "name": "Burger Ayam Cheese",
+      "price": 7.50,
+      "emoji": "🧀",
+      "desc": "Ayam patty, double cheese, lettuce fresh. Sedap gila.",
+      "tag": null
+    },
+    {
+      "id": "burger-double-patty",
+      "name": "Burger Double Patty",
+      "price": 12.00,
+      "emoji": "🍔🍔",
+      "desc": "Dua patty daging, keju, caramelised onion. Lapar habis? Amik ni.",
+      "tag": "BIG"
+    },
+    {
+      "id": "milo-ais",
+      "name": "Milo Ais",
+      "price": 3.50,
+      "emoji": "🥤",
+      "desc": "Milo ais segelas besar. Tabur Milo kasi banyak, jangan kedekut!",
+      "tag": null
+    },
+    {
+      "id": "roti-john",
+      "name": "Roti John",
+      "price": 9.00,
+      "emoji": "🥪",
+      "desc": "Roti baguette, telur daging cincang, sos mayo + cili. Special malam.",
+      "tag": "POPULAR"
+    },
+    {
+      "id": "maggi-goreng",
+      "name": "Maggi Goreng",
+      "price": 6.50,
+      "emoji": "🍜",
+      "desc": "Maggi goreng pedas, telur mata, sayur. Standard mamak punya.",
+      "tag": null
+    }
+  ]
+}

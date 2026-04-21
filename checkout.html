@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Ramli Burger</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🍔%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">🍔 Ramli Burger</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html" class="active">Checkout</a>
+      <span class="cart-pill" id="cartPill">🛒 0</span>
+    </div>
+  </nav>
+
+  <div class="checkout-wrap">
+    <section>
+      <h1>Checkout</h1>
+      <p style="color: var(--mamak-brown); margin-bottom: 1rem;">Check balik basket, pastu isi details. Kitorang hantar.</p>
+
+      <h2>🛒 Basket Anda</h2>
+      <div class="cart-list" id="cartList">
+        <div class="cart-empty">Basket kosong lagi... <a href="menu.html">pergi menu</a> amik sikit!</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>📋 Details Delivery</h2>
+      <form class="form-card" id="payForm" novalidate>
+        <label for="name">Nama Penuh</label>
+        <input id="name" name="name" type="text" placeholder="Cth: Ahmad bin Abdullah" required />
+
+        <label for="phone">No. Telefon</label>
+        <input id="phone" name="phone" type="tel" placeholder="012-345 6789" required pattern="[0-9\-\s\+]{7,}" />
+
+        <label for="address">Alamat Delivery</label>
+        <textarea id="address" name="address" placeholder="No. 12, Jalan Telawi 3, Bangsar, 59100 KL" required></textarea>
+
+        <button type="submit" class="bayar" id="bayarBtn">Bayar Sekarang 💰</button>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem; color: #777; text-align: center;">
+          * Ini demo je. Takde bayaran betul. Chill.
+        </p>
+      </form>
+    </section>
+  </div>
+
+  <!-- Confirmation overlay -->
+  <div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-box">
+      <div class="big-tick">✓</div>
+      <h2 id="confirmTitle">Order Confirmed!</h2>
+      <div class="order-id" id="orderId">#RB-0000</div>
+      <p>Abang rider otw 🛵</p>
+      <p style="font-size: 0.85rem; margin-top: 0.75rem;">Redirecting ke home dalam <span id="countdown">3</span> saat...</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Ramli Burger · Terima kasih! 🙏</p>
+  </footer>
+
+  <script>
+    const CART_KEY = 'ramliCart';
+
+    function readCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+      catch (e) { return []; }
+    }
+    function writeCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartPill();
+    }
+    function clearCart() { localStorage.removeItem(CART_KEY); updateCartPill(); }
+    function updateCartPill() {
+      const cart = readCart();
+      const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      document.getElementById('cartPill').textContent = '🛒 ' + count;
+    }
+
+    function renderCart() {
+      const cart = readCart();
+      const list = document.getElementById('cartList');
+      const bayarBtn = document.getElementById('bayarBtn');
+
+      if (cart.length === 0) {
+        list.innerHTML = '<div class="cart-empty">Basket kosong lagi... <a href="menu.html">pergi menu</a> amik sikit!</div>';
+        bayarBtn.disabled = true;
+        return;
+      }
+      bayarBtn.disabled = false;
+
+      let total = 0;
+      const rowsHtml = cart.map(item => {
+        const qty = item.qty || 1;
+        const line = item.price * qty;
+        total += line;
+        return `
+          <div class="cart-row" data-id="${item.id}">
+            <div class="name">${item.emoji || '🍽️'} ${item.name}</div>
+            <div class="qty">
+              <button data-act="dec" aria-label="kurangkan">−</button>
+              <span>${qty}</span>
+              <button data-act="inc" aria-label="tambah">+</button>
+            </div>
+            <div class="line-price">RM ${line.toFixed(2)}</div>
+            <button class="remove" data-act="rm" aria-label="buang">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      list.innerHTML = rowsHtml + `
+        <div class="totals">
+          <span>TOTAL</span>
+          <span>RM ${total.toFixed(2)}</span>
+        </div>
+      `;
+
+      // Wire up qty + remove buttons
+      list.querySelectorAll('.cart-row').forEach(row => {
+        const id = row.dataset.id;
+        row.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cart = readCart();
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            const act = btn.dataset.act;
+            if (act === 'inc') cart[idx].qty = (cart[idx].qty || 1) + 1;
+            else if (act === 'dec') {
+              cart[idx].qty = (cart[idx].qty || 1) - 1;
+              if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            } else if (act === 'rm') cart.splice(idx, 1);
+            writeCart(cart);
+            renderCart();
+          });
+        });
+      });
+    }
+
+    function randOrderId() {
+      const n = Math.floor(1000 + Math.random() * 9000);
+      return 'RB-' + n;
+    }
+
+    function handlePay(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const address = form.address.value.trim();
+
+      if (!name || !phone || !address) {
+        alert('Isi semua details dulu ya!');
+        return;
+      }
+      if (readCart().length === 0) {
+        alert('Basket kosong la bro, pergi menu dulu.');
+        return;
+      }
+
+      // Fake payment success
+      const orderId = randOrderId();
+      document.getElementById('orderId').textContent = '#' + orderId;
+      document.getElementById('confirmOverlay').classList.add('show');
+
+      clearCart();
+      renderCart();
+
+      // Countdown + redirect
+      let remaining = 3;
+      const cd = document.getElementById('countdown');
+      const tick = setInterval(() => {
+        remaining--;
+        if (cd) cd.textContent = remaining;
+        if (remaining <= 0) {
+          clearInterval(tick);
+          window.location.href = 'index.html';
+        }
+      }, 1000);
+    }
+
+    document.getElementById('payForm').addEventListener('submit', handlePay);
+    updateCartPill();
+    renderCart();
+  </script>
+</body>
+</html>

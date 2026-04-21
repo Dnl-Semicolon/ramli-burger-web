@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramli Burger — Best Mamak Burger In Town La!</title>
+  <meta name="description" content="Ramli Burger — panas, sedap, murah. Mamak-style burger shop. Order online, abang rider send straight to your door." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🍔%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">🍔 Ramli Burger</div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html">Checkout</a>
+      <span class="cart-pill" id="cartPill">🛒 0</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Ramli<br/>Burger</h1>
+      <p class="tagline">Best burger in town la! 🔥</p>
+      <p class="sub">Buka dari petang sampai pagi. Daging segar, roti lembut, sos sedap. Kalau lapar tengah malam — kitorang ada!</p>
+      <a href="menu.html" class="btn btn-red">Order Sekarang →</a>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="hero.jpg" alt="Ramli Burger hero — signature burger on the grill" />
+    </div>
+  </section>
+
+  <div class="strip">
+    <span>🔥 PANAS-PANAS</span>
+    <span>⚡ 30 MINIT SAMPAI</span>
+    <span>💰 MURAH GILA</span>
+    <span>🛵 ABANG RIDER SIAP</span>
+    <span>🌙 BUKA SAMPAI PAGI</span>
+  </div>
+
+  <section class="features">
+    <div class="feat">
+      <span class="emoji">🥩</span>
+      <h3>Daging Segar</h3>
+      <p>Patty buat fresh tiap hari. Bukan frozen punya tau, tak tipu.</p>
+    </div>
+    <div class="feat">
+      <span class="emoji">🛵</span>
+      <h3>Delivery Laju</h3>
+      <p>Abang rider ready standby. 30 minit max, kalau lambat kitorang belanja Milo ais.</p>
+    </div>
+    <div class="feat">
+      <span class="emoji">🌶️</span>
+      <h3>Sos Sendiri</h3>
+      <p>Recipe keluarga. Pedas tapi tak menusuk — manja je, sedap.</p>
+    </div>
+    <div class="feat">
+      <span class="emoji">💸</span>
+      <h3>Murah Habis</h3>
+      <p>Budget student pun boleh layan. Mula dari RM 3.50 je.</p>
+    </div>
+  </section>
+
+  <section class="features" style="margin-top: 0;">
+    <div class="feat" style="grid-column: 1 / -1; text-align: center;">
+      <h3 style="font-size: 1.5rem;">Pak Ramli cakap...</h3>
+      <p style="font-style: italic; font-size: 1.05rem; color: var(--mamak-brown); margin-top: 0.5rem;">
+        "Dari 1998 kami bukak. Dulu kedai kecik tepi jalan, sekarang dah online pulak. Tapi recipe sama — daging segar, sos rumah, layanan mesra. Datang singgah, jangan segan!"
+      </p>
+      <p style="margin-top: 0.75rem; font-weight: 800;">— Pak Ramli, Tauke Kedai</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Ramli Burger · Jalan Telawi, KL · <a href="tel:+60123456789">012-345 6789</a></p>
+    <p style="margin-top: 0.3rem;">Open petang - pagi · Halal · 🍔 Sedap gila</p>
+  </footer>
+
+  <script>
+    // Update cart pill from localStorage
+    (function () {
+      try {
+        const cart = JSON.parse(localStorage.getItem('ramliCart') || '[]');
+        const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+        document.getElementById('cartPill').textContent = '🛒 ' + count;
+      } catch (e) { /* noop */ }
+    })();
+  </script>
+</body>
+</html>
